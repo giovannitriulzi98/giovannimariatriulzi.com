@@ -467,7 +467,7 @@ $("#vWorks").addEventListener("click",e=>{
  if(x){const wk=x.closest(".work"),id=wk.id.slice(2),L=T[lang],o=!open.has(id);o?open.add(id):open.delete(id);wk.querySelector(".more").hidden=!o;x.setAttribute("aria-expanded",o);x.setAttribute("aria-label",o?L.less:L.more);x.textContent=o?"↑":"↓";return}
  const b=e.target.closest(".ctl button"),s=e.target.closest(".ss");
  if(b){go(b.closest(".work").querySelector(".ss"),+b.dataset.d);return}
- if(s&&s.classList.contains("tv")){const r=s.getBoundingClientRect();go(s,e.clientX<r.left+r.width/2?-1:1);return}
+ if(s&&s.classList.contains("tv")){const r=s.getBoundingClientRect();go(s,MQ.matches&&e.clientX<r.left+r.width/2?-1:1);return}
  if(s){const r=s.getBoundingClientRect();go(s,e.clientX<r.left+r.width/3?-1:1)}
 });
 const keys=e=>{
