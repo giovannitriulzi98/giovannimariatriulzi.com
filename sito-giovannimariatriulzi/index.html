@@ -209,6 +209,7 @@ img,video{display:block;width:100%;height:100%;object-fit:cover;background:var(-
 .sl img{object-fit:contain;object-position:center;background:none}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:baseline;margin-top:2px}
 .cap .k{color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:761px){.cap:has(.ctl){position:relative}.cap:has(.ctl) .k{padding-right:118px}.cap .ctl{position:absolute;top:0;right:0;white-space:nowrap}}
 .more{display:grid;gap:var(--gap)}
 .exp{min-width:32px;min-height:32px;margin:-8px 0;color:var(--ink);font-size:16px}
 .exp:hover{text-decoration:none;opacity:.6}
@@ -402,6 +403,7 @@ const render=()=>{
  document.querySelectorAll(".trk").forEach(t=>{t.addEventListener("scroll",()=>upd(t),{passive:true});upd(t)});
  document.querySelectorAll(".car.fan:not(.mob)").forEach(fanInit);
  document.querySelectorAll(".aux").forEach(auxInit);
+ document.querySelectorAll(".ss + .cap").forEach(c=>c.style.maxWidth=c.previousElementSibling.style.maxWidth);
  IO.disconnect();document.querySelectorAll(".car.mob .trk").forEach(t=>IO.observe(t));
  [["nC","contatti"],["nP","profilo"]].forEach(([id,n])=>{const a=$("#"+id);v===n?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
 };
